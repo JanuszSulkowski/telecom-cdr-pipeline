@@ -1,0 +1,21 @@
+resources:
+  jobs:
+    cdr_pipeline:
+      name: cdr_pipeline
+      tasks:
+        - task_key: incremental
+          notebook_task:
+            notebook_path: /Workspace/Users/heyda.marvin@gmail.com/04_incremental
+            base_parameters:
+              source_path: /Volumes/workspace/default/raw/cdrs_day2.csv
+            source: WORKSPACE
+        - task_key: gold
+          depends_on:
+            - task_key: incremental
+          notebook_task:
+            notebook_path: /Workspace/Users/heyda.marvin@gmail.com/03_gold
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/heyda.marvin@gmail.com
